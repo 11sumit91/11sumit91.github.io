@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +10,21 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
+        }
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
         .chart-container {
             position: relative;
@@ -40,34 +55,55 @@
             width: 100%;
             height: 100%;
         }
+        nav a.active {
+            font-weight: 700;
+            color: #003f5c;
+        }
+        .modal-backdrop {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s ease;
+        }
     </style>
 </head>
 <body class="bg-gray-100 text-gray-800">
 
-    <div class="container mx-auto p-4 sm:p-8">
+    <nav class="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-sm shadow-md z-50">
+        <div class="container mx-auto px-6 py-3 flex justify-center space-x-4 md:space-x-8">
+            <a href="#problem" class="text-gray-600 hover:text-[#003f5c] transition">The Problem</a>
+            <a href="#solution" class="text-gray-600 hover:text-[#003f5c] transition">Solution</a>
+            <a href="#market" class="text-gray-600 hover:text-[#003f5c] transition">Market</a>
+            <a href="#advantage" class="text-gray-600 hover:text-[#003f5c] transition">Advantage</a>
+            <a href="#business" class="text-gray-600 hover:text-[#003f5c] transition">Business Model</a>
+            <a href="#vision" class="text-gray-600 hover:text-[#003f5c] transition">Vision</a>
+        </div>
+    </nav>
 
-        <header class="text-center mb-12">
-            <h1 class="text-4xl md:text-6xl font-black text-[#003f5c] mb-2">FEEL THE GAME. MASTER YOUR SWING.</h1>
-            <p class="text-lg md:text-xl text-[#58508d]">The Future of Elite Sports Training is Here.</p>
+    <div class="container mx-auto">
+
+        <header class="section text-center">
+            <h1 class="text-4xl md:text-7xl font-black text-[#003f5c] mb-4">FEEL THE GAME. MASTER YOUR SWING.</h1>
+            <p class="text-lg md:text-2xl text-[#58508d]">The Future of Elite Sports Training is Here.</p>
         </header>
 
-        <section class="mb-16">
-            <div class="text-center mb-8">
-                <h2 class="text-3xl font-bold text-[#003f5c]">The Problem: A Disconnected Reality</h2>
-                <p class="max-w-3xl mx-auto mt-2 text-gray-600">Modern training tools for aspiring athletes fall short, creating a significant gap between practice and actual performance.</p>
+        <section id="problem" class="section">
+            <div class="text-center mb-8 w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-[#003f5c]">The Problem: A Disconnected Reality</h2>
+                <p class="max-w-3xl mx-auto mt-4 text-gray-600 text-lg">Modern training tools for aspiring athletes fall short, creating a significant gap between practice and actual performance.</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-5xl">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
                     <img src="https://placehold.co/100x100/bc5090/ffffff?text=Toy" alt="VR Gaming is a Toy" class="mx-auto mb-4 rounded-full">
                     <h3 class="text-xl font-bold text-[#bc5090]">VR Gaming is a Toy</h3>
                     <p class="text-gray-600 mt-2">Lightweight controllers fail to build the real muscle memory required for professional sports.</p>
                 </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
                     <img src="https://placehold.co/100x100/bc5090/ffffff?text=Data" alt="Analytics are Just Data" class="mx-auto mb-4 rounded-full">
                     <h3 class="text-xl font-bold text-[#bc5090]">Analytics are Just Data</h3>
                     <p class="text-gray-600 mt-2">Sensors provide stats after the fact, but offer no immersive, real-time feedback during practice.</p>
                 </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
                     <img src="https://placehold.co/100x100/bc5090/ffffff?text=Gap" alt="The Training Gap" class="mx-auto mb-4 rounded-full">
                     <h3 class="text-xl font-bold text-[#bc5090]">The Training Gap</h3>
                     <p class="text-gray-600 mt-2">The result is a massive disconnect between playing a game and training for the real sport.</p>
@@ -75,73 +111,74 @@
             </div>
         </section>
 
-        <section class="mb-16 bg-white p-8 rounded-lg shadow-lg">
-             <div class="text-center mb-8">
-                <h2 class="text-3xl font-bold text-[#003f5c]">The Solution: A Haptic Training System</h2>
-                <p class="max-w-3xl mx-auto mt-2 text-gray-600">We introduce the world's first fully integrated, haptic sports training system that builds real, transferable skills.</p>
+        <section id="solution" class="section bg-white">
+             <div class="text-center mb-8 w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-[#003f5c]">The Solution: A Haptic Training System</h2>
+                <p class="max-w-3xl mx-auto mt-4 text-gray-600 text-lg">We introduce the world's first fully integrated, haptic sports training system that builds real, transferable skills.</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center w-full max-w-5xl">
                 <div class="flex flex-col items-center">
-                    <img src="https://placehold.co/300x300/ffa600/ffffff?text=Sleek+Cricket+Bat" alt="A sleek, modern cricket bat" class="rounded-lg shadow-md mx-auto w-48 h-48 object-cover">
+                    <img src="https://storage.googleapis.com/gemini-prod/images/2024/08/20/sleek_smart_bat.png" alt="A sleek, modern cricket bat with carbon fiber finish and glowing blue accents" class="rounded-lg shadow-md mx-auto w-48 h-48 object-cover">
                     <h3 class="text-xl font-bold mt-4 text-[#ffa600]">The Smart Bat</h3>
                     <p class="text-gray-600 mt-2 max-w-xs">A professional-grade bat with embedded sensors and an advanced haptic engine to simulate the real feel of impact.</p>
+                    <button class="mt-2 text-sm font-semibold text-[#003f5c] hover:underline modal-trigger" data-modal-target="modal-bat-internals">View Internals</button>
                 </div>
                  <div class="flex flex-col items-center">
-                    <img src="https://placehold.co/300x300/ff6361/ffffff?text=Immersive+VR+Stadium" alt="First-person view of a cricket game in VR" class="rounded-lg shadow-md mx-auto w-48 h-48 object-cover">
+                    <img src="https://storage.googleapis.com/gemini-prod/images/2024/08/21/immersive_vr_stadium.png" alt="A first-person point of view from a cricket batsman in a hyper-realistic virtual reality stadium" class="rounded-lg shadow-md mx-auto w-48 h-48 object-cover">
                     <h3 class="text-xl font-bold mt-4 text-[#ff6361]">The VR Simulation</h3>
                     <p class="text-gray-600 mt-2 max-w-xs">A hyper-realistic training environment that provides data, analysis, and AI-driven coaching.</p>
                 </div>
                  <div class="flex flex-col items-center">
-                    <img src="https://placehold.co/300x300/58508d/ffffff?text=Analytics+Dashboard" alt="A graphic representing data and analytics" class="rounded-lg shadow-md mx-auto w-48 h-48 object-cover">
+                    <img src="https://storage.googleapis.com/gemini-prod/images/2024/08/21/analytics_dashboard_ui.png" alt="A clean, modern user interface for a sports analytics dashboard showing swing path, bat speed, and impact zones" class="rounded-lg shadow-md mx-auto w-48 h-48 object-cover">
                     <h3 class="text-xl font-bold mt-4 text-[#58508d]">The AI Coach</h3>
                     <p class="text-gray-600 mt-2 max-w-xs">Provides real-time feedback, performance analysis, and personalized drills to accelerate skill development.</p>
                 </div>
             </div>
         </section>
 
-        <section class="mb-16">
-            <div class="text-center mb-8">
-                <h2 class="text-3xl font-bold text-[#003f5c]">Market Opportunity</h2>
-                <p class="max-w-3xl mx-auto mt-2 text-gray-600">We are targeting a massive, passionate, and growing global market.</p>
+        <section id="market" class="section">
+            <div class="text-center mb-8 w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-[#003f5c]">Market Opportunity</h2>
+                <p class="max-w-3xl mx-auto mt-4 text-gray-600 text-lg">We are targeting a massive, passionate, and growing global market. Click any card for details.</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-center">
-                <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-center w-full max-w-5xl">
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer modal-trigger" data-modal-target="modal-sports-tech">
                     <p class="text-5xl font-black text-[#003f5c]">$55B</p>
                     <p class="text-lg font-semibold text-gray-700 mt-2">Global Sports Tech Market</p>
                 </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer modal-trigger" data-modal-target="modal-cricket-tech">
                     <p class="text-5xl font-black text-[#ff6361]">$1.1B</p>
                     <p class="text-lg font-semibold text-gray-700 mt-2">Global Cricket Tech Market</p>
                 </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer modal-trigger" data-modal-target="modal-fans">
                     <p class="text-5xl font-black text-[#58508d]">2.5B</p>
                     <p class="text-lg font-semibold text-gray-700 mt-2">Cricket Fans Worldwide</p>
                 </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer modal-trigger" data-modal-target="modal-expansion">
                     <p class="text-5xl font-black text-[#bc5090]">3+</p>
-                    <p class="text-lg font-semibold text-gray-700 mt-2">Platform Expansion Sports (Baseball, Golf, Tennis)</p>
+                    <p class="text-lg font-semibold text-gray-700 mt-2">Platform Expansion Sports</p>
                 </div>
             </div>
         </section>
 
-        <section class="mb-16">
-             <div class="text-center mb-8">
-                <h2 class="text-3xl font-bold text-[#003f5c]">Competitive Advantage: The Sweet Spot</h2>
-                <p class="max-w-3xl mx-auto mt-2 text-gray-600">Our solution is uniquely positioned where high-fidelity realism and deep data analytics intersect.</p>
+        <section id="advantage" class="section bg-white">
+             <div class="text-center mb-8 w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-[#003f5c]">Competitive Advantage: The Sweet Spot</h2>
+                <p class="max-w-3xl mx-auto mt-4 text-gray-600 text-lg">Our solution is uniquely positioned where high-fidelity realism and deep data analytics intersect.</p>
             </div>
-            <div class="bg-white p-6 rounded-lg shadow-md">
-                <div class="chart-container h-96 md:h-[500px]">
+            <div class="bg-white p-6 rounded-lg shadow-md w-full max-w-4xl">
+                <div class="chart-container h-96 md:h-[500px] max-w-full">
                     <canvas id="competitiveChart"></canvas>
                 </div>
             </div>
         </section>
 
-        <section class="mb-16">
-            <div class="text-center mb-8">
-                <h2 class="text-3xl font-bold text-[#003f5c]">Business Model & Funding</h2>
-                 <p class="max-w-3xl mx-auto mt-2 text-gray-600">A dual revenue stream model designed for accessibility and long-term growth.</p>
+        <section id="business" class="section">
+            <div class="text-center mb-8 w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-[#003f5c]">Business Model & Funding</h2>
+                 <p class="max-w-3xl mx-auto mt-4 text-gray-600 text-lg">A dual revenue stream model designed for accessibility and long-term growth.</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-5xl">
                 <div class="bg-white p-6 rounded-lg shadow-md">
                     <h3 class="text-2xl font-bold text-center text-[#ffa600] mb-4">Dual Revenue Streams</h3>
                     <div class="flex justify-around text-center">
@@ -168,45 +205,12 @@
             </div>
         </section>
 
-        <section class="mb-16">
-            <div class="text-center mb-8">
-                <h2 class="text-3xl font-bold text-[#003f5c]">Go-to-Market Strategy</h2>
-                 <p class="max-w-3xl mx-auto mt-2 text-gray-600">A phased approach to build credibility, drive adoption, and scale globally.</p>
+        <section id="vision" class="section">
+            <div class="text-center mb-8 w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-[#003f5c]">See The Vision in Action</h2>
+                <p class="max-w-3xl mx-auto mt-4 text-gray-600 text-lg">This concept video illustrates the immersive training experience.</p>
             </div>
-            <div class="relative">
-                <div class="border-l-4 border-[#58508d] ml-6 md:ml-0 md:border-l-0 md:border-t-4 md:w-2/3 md:mx-auto"></div>
-                <div class="flex flex-col md:flex-row justify-between mt-[-1rem] md:mt-0 md:pt-4 md:w-2/3 md:mx-auto">
-                    <div class="flex items-start md:flex-col md:items-center mb-8 md:mb-0">
-                        <div class="bg-[#58508d] rounded-full w-12 h-12 flex items-center justify-center text-white text-2xl font-bold z-10">1</div>
-                        <div class="ml-6 md:ml-0 md:mt-4 text-center">
-                            <h3 class="font-bold text-lg">Launch</h3>
-                            <p>Partner with Pro Academies</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start md:flex-col md:items-center mb-8 md:mb-0">
-                        <div class="bg-[#58508d] rounded-full w-12 h-12 flex items-center justify-center text-white text-2xl font-bold z-10">2</div>
-                        <div class="ml-6 md:ml-0 md:mt-4 text-center">
-                            <h3 class="font-bold text-lg">Growth</h3>
-                            <p>Direct-to-Consumer</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start md:flex-col md:items-center">
-                        <div class="bg-[#58508d] rounded-full w-12 h-12 flex items-center justify-center text-white text-2xl font-bold z-10">3</div>
-                        <div class="ml-6 md:ml-0 md:mt-4 text-center">
-                            <h3 class="font-bold text-lg">Scale</h3>
-                            <p>Expand to New Sports</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="text-center mb-8">
-                <h2 class="text-3xl font-bold text-[#003f5c]">See The Vision in Action</h2>
-                <p class="max-w-3xl mx-auto mt-2 text-gray-600">This concept video illustrates the immersive training experience.</p>
-            </div>
-            <div class="max-w-4xl mx-auto bg-white p-4 rounded-lg shadow-lg">
+            <div class="max-w-4xl w-full mx-auto bg-white p-4 rounded-lg shadow-lg">
                 <div class="video-container">
                     <video controls>
                         <source src="http://googleusercontent.com/file_content/1" type="video/mp4">
@@ -218,96 +222,213 @@
 
     </div>
 
+    <!-- Modal Container -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden modal-backdrop">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-2xl p-8 relative modal-content transform scale-95">
+            <button id="modal-close" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+            <div id="modal-body">
+                <!-- Dynamic content goes here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Modal Content -->
+    <div class="hidden">
+        <div id="modal-sports-tech-content">
+            <h3 class="text-2xl font-bold text-[#003f5c] mb-4">The $55B Global Sports Tech Market</h3>
+            <p class="text-gray-600 mb-2">The global sports technology market is experiencing explosive growth, projected to reach $55 billion by 2027. This expansion is driven by several key factors:</p>
+            <ul class="list-disc list-inside text-gray-600 space-y-2">
+                <li><strong>AI and Data Analytics:</strong> Teams and athletes are increasingly relying on data to optimize performance, prevent injuries, and gain a competitive edge.</li>
+                <li><strong>Immersive Fan Experiences:</strong> Technologies like AR and VR are transforming how fans engage with sports, both in-stadium and at home.</li>
+                <li><strong>Wearable Technology:</strong> The proliferation of smart devices and wearables provides a constant stream of performance and health data.</li>
+            </ul>
+            <p class="text-gray-700 font-semibold mt-4">Our solution sits at the intersection of these major trends, positioning us to capture a significant share of this rapidly growing market.</p>
+        </div>
+        <div id="modal-cricket-tech-content">
+            <h3 class="text-2xl font-bold text-[#ff6361] mb-4">The $1.1B Global Cricket Tech Market</h3>
+            <p class="text-gray-600 mb-2">While a subset of the broader sports tech industry, the cricket technology market is a highly lucrative and fast-growing niche, valued at $1.1 billion in 2024. It is projected to grow at an aggressive CAGR of over 23%.</p>
+            <p class="text-gray-600 mb-2">Key drivers include:</p>
+            <ul class="list-disc list-inside text-gray-600 space-y-2">
+                <li><strong>Rise of T20 Leagues:</strong> Franchises in leagues like the IPL and Big Bash are heavily investing in technology for scouting, player development, and analytics.</li>
+                <li><strong>Growing Amateur Scene:</strong> A massive base of passionate amateur and youth players are seeking tools to improve their game.</li>
+                <li><strong>Broadcast Innovations:</strong> Advanced analytics and visualizations are becoming standard in cricket broadcasting, increasing tech adoption at all levels.</li>
+            </ul>
+        </div>
+        <div id="modal-fans-content">
+            <h3 class="text-2xl font-bold text-[#58508d] mb-4">2.5 Billion Cricket Fans Worldwide</h3>
+            <p class="text-gray-600 mb-2">Cricket is the world's second-most popular sport, with a passionate and dedicated fanbase of over 2.5 billion people. This creates an unparalleled addressable market.</p>
+            <p class="text-gray-600 mb-2">This massive audience provides:</p>
+            <ul class="list-disc list-inside text-gray-600 space-y-2">
+                <li><strong>A Huge Customer Base:</strong> From grassroots players in India and Pakistan to club cricketers in the UK and Australia, the demand for effective training tools is global.</li>
+                <li><strong>Strong Brand Potential:</strong> The emotional connection fans have with the sport creates significant opportunities for building a powerful, trusted brand in the training space.</li>
+                <li><strong>Community and Network Effects:</strong> A large user base allows for the creation of online communities, challenges, and leaderboards, enhancing the product's value and stickiness.</li>
+            </ul>
+        </div>
+        <div id="modal-expansion-content">
+            <h3 class="text-2xl font-bold text-[#bc5090] mb-4">Platform Expansion Opportunities</h3>
+            <p class="text-gray-600 mb-2">While our initial focus is on cricket, our core technology is designed as a versatile platform that can be adapted to other major sports, significantly expanding our Total Addressable Market (TAM).</p>
+            <p class="text-gray-600 mb-2">The combination of a sensor-infused physical device, a realistic physics engine, and an AI coaching module can be applied to:</p>
+            <ul class="list-disc list-inside text-gray-600 space-y-2">
+                <li><strong>Baseball:</strong> A natural next step, leveraging similar swing mechanics and analytics.</li>
+                <li><strong>Golf:</strong> The demand for swing analysis and realistic simulation is already a multi-billion dollar market.</li>
+                <li><strong>Tennis:</strong> Haptic feedback on rackets can simulate the feel of different shots and string tensions.</li>
+            </ul>
+            <p class="text-gray-700 font-semibold mt-4">This strategy allows us to establish market leadership in one vertical before scaling into adjacent, high-value markets.</p>
+        </div>
+        <div id="modal-bat-internals-content">
+            <img src="https://storage.googleapis.com/gemini-prod/images/2024/08/20/internal_technology_bat.png" alt="A transparent, ghosted view of the smart bat showing internal electronics" class="rounded-lg w-full">
+        </div>
+    </div>
+
+
     <script>
-        const tooltipTitleCallback = (tooltipItems) => {
-            const item = tooltipItems[0];
-            let label = item.chart.data.labels[item.dataIndex];
-            if (Array.isArray(label)) {
-                return label.join(' ');
-            }
-            return label;
-        };
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.section, header');
+            const navLinks = document.querySelectorAll('nav a');
 
-        const wrapLabel = (label) => {
-            const maxLength = 16;
-            if (label.length <= maxLength) return label;
-            const words = label.split(' ');
-            const lines = [];
-            let currentLine = '';
-            words.forEach(word => {
-                if ((currentLine + word).length > maxLength) {
-                    lines.push(currentLine.trim());
-                    currentLine = '';
-                }
-                currentLine += word + ' ';
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        
+                        const targetId = entry.target.id || '';
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === targetId) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
             });
-            lines.push(currentLine.trim());
-            return lines;
-        };
+            
+            // Modal Logic
+            const modalTriggers = document.querySelectorAll('.modal-trigger');
+            const modal = document.getElementById('modal');
+            const modalBackdrop = modal.querySelector('.modal-backdrop');
+            const modalContent = modal.querySelector('.modal-content');
+            const modalBody = document.getElementById('modal-body');
+            const closeModalBtn = document.getElementById('modal-close');
 
-        const competitiveCtx = document.getElementById('competitiveChart').getContext('2d');
-        new Chart(competitiveCtx, {
-            type: 'bubble',
-            data: {
-                datasets: [{
-                    label: 'VR Gaming (iB Cricket)',
-                    data: [{ x: 2, y: 3, r: 15 }],
-                    backgroundColor: '#ff6361'
-                }, {
-                    label: 'Analytics Only (Str8bat)',
-                    data: [{ x: 8, y: 2, r: 15 }],
-                    backgroundColor: '#ffa600'
-                }, {
-                    label: 'Our Solution',
-                    data: [{ x: 9, y: 9, r: 25 }],
-                    backgroundColor: '#003f5c'
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { position: 'bottom' },
-                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+            const openModal = (targetId) => {
+                const contentTemplate = document.getElementById(`${targetId}-content`);
+                if (contentTemplate) {
+                    modalBody.innerHTML = contentTemplate.innerHTML;
+                    modal.classList.remove('hidden');
+                    setTimeout(() => {
+                        modalBackdrop.classList.remove('opacity-0');
+                        modalContent.classList.remove('scale-95');
+                    }, 10);
+                }
+            };
+
+            const closeModal = () => {
+                modalBackdrop.classList.add('opacity-0');
+                modalContent.classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modalBody.innerHTML = '';
+                }, 300);
+            };
+
+            modalTriggers.forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const modalId = trigger.getAttribute('data-modal-target');
+                    openModal(modalId);
+                });
+            });
+
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                }
+                return label;
+            };
+
+            const competitiveCtx = document.getElementById('competitiveChart').getContext('2d');
+            new Chart(competitiveCtx, {
+                type: 'bubble',
+                data: {
+                    datasets: [{
+                        label: 'VR Gaming (iB Cricket)',
+                        data: [{ x: 2, y: 3, r: 15 }],
+                        backgroundColor: '#ff6361'
+                    }, {
+                        label: 'Analytics Only (Str8bat)',
+                        data: [{ x: 8, y: 2, r: 15 }],
+                        backgroundColor: '#ffa600'
+                    }, {
+                        label: 'Our Solution',
+                        data: [{ x: 9, y: 9, r: 25 }],
+                        backgroundColor: '#003f5c'
+                    }]
                 },
-                scales: {
-                    x: {
-                        title: { display: true, text: 'Data & Analytics →', font: { size: 14, weight: 'bold' } },
-                        min: 0,
-                        max: 10,
-                        ticks: { display: false }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: { callbacks: { title: tooltipTitleCallback } }
                     },
-                    y: {
-                        title: { display: true, text: 'Realism & Haptic Feel →', font: { size: 14, weight: 'bold' } },
-                        min: 0,
-                        max: 10,
-                        ticks: { display: false }
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Data & Analytics →', font: { size: 14, weight: 'bold' } },
+                            min: 0,
+                            max: 10,
+                            ticks: { display: false }
+                        },
+                        y: {
+                            title: { display: true, text: 'Realism & Haptic Feel →', font: { size: 14, weight: 'bold' } },
+                            min: 0,
+                            max: 10,
+                            ticks: { display: false }
+                        }
                     }
                 }
-            }
-        });
+            });
 
-        const fundingCtx = document.getElementById('fundingChart').getContext('2d');
-        new Chart(fundingCtx, {
-            type: 'doughnut',
-            data: {
-                labels: ['R&D and Prototyping', 'Hiring Key Talent', 'Patent Filing & Legal', 'Marketing & Biz Dev'],
-                datasets: [{
-                    label: 'Use of Funds',
-                    data: [40, 30, 20, 10],
-                    backgroundColor: ['#003f5c', '#58508d', '#bc5090', '#ff6361'],
-                    borderColor: '#fff',
-                    borderWidth: 2
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+            const fundingCtx = document.getElementById('fundingChart').getContext('2d');
+            new Chart(fundingCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['R&D and Prototyping', 'Hiring Key Talent', 'Patent Filing & Legal', 'Marketing & Biz Dev'],
+                    datasets: [{
+                        label: 'Use of Funds',
+                        data: [40, 30, 20, 10],
+                        backgroundColor: ['#003f5c', '#58508d', '#bc5090', '#ff6361'],
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { title: tooltipTitleCallback } }
+                    }
                 }
-            }
+            });
         });
     </script>
 </body>
